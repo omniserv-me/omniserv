@@ -2194,3 +2194,27 @@ Lighthouse desktop LCP 0.6 s. Mobile's 2.4 s is its slow-4G simulation, not the 
 - Produce `assets/og.png` and switch `og:image`.
 - Run `docker build` once the daemon is healthy.
 - Budget headroom is ~0.02 kB total by Vite's figure and 9.3 KB on the wire.
+
+### Post-launch — copy update to match the new CV (2026-12-11, branch `upd-cv`)
+
+Not a checkpoint: a content-only change made from a Claude chat session, not a Claude Code
+session. No layout, motion or WebGL code changed except one data table in `stack.js`.
+
+**What changed** (design.md updated in the same places, each marked `upd-cv`):
+- **Positioning.** "AI & Infrastructure Engineer" is retired everywhere (title, meta, og, JSON-LD,
+  hero role, §1.1). The role is now `Networking & Infrastructure`: the same length as the old role,
+  so it stays on one line on phones. "Informatics student at TUM" moves into the tagline.
+- **DOSSIER copy** rewritten around the networking/SRE focus. The machine-learning paragraph is
+  gone. The principles strip and fact plate are unchanged.
+- **LATTICE.** The `FRONTEND` cluster became `NETWORKING` (IPv6 · BGP · P4 · TLS). `stack.js`
+  reuses the old cluster's coordinates and edges under the key `network`, so packing, branch
+  chains and the `22 nodes · 4 clusters` readout are unaffected.
+- **WORKS.** Card 01's copy and tags now match the CV. Card 02's dates are corrected to
+  07.2024 – 09.2024. Card 03 is now **iLab 2** (it replaces Secure Memory Unit). Card 04 credits
+  Claude Code openly and describes the owner's part, the deployment. Card bodies were kept within
+  roughly the length of the old card 01.
+- **Colophon:** `Built with Claude Code, GSAP and three.js.`
+- **Dossier PDF** (`public/files/Yesaulov_CV.pdf`) replaced with the new one-page CV.
+
+**Not verified in this session:** a visual pass of the pinned WORKS track and the hero entrance
+with the new text lengths, on desktop and at ≤ 640 px. Do this before merging to `main`.

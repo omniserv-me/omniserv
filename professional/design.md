@@ -19,7 +19,8 @@ confirmed present in those packages; none is assumed.
 
 ### 1.1 What this page is
 
-A single-page portfolio for an AI & Infrastructure Engineer. It has to do two jobs at once:
+A single-page portfolio for an Informatics student focused on networking and infrastructure
+(retitled from "AI & Infrastructure Engineer" on 2026-12-11, branch `upd-cv`; see §6.3). It has to do two jobs at once:
 state credentials clearly enough for a recruiter skimming for thirty seconds, and demonstrate
 craft convincingly enough that the page itself is evidence. The second job is why the aesthetic
 is aggressive; the first job is why it stays legible.
@@ -642,11 +643,11 @@ A fixed hairline bar. Not a card, not a pill, not frosted glass — a rule with 
 
   <h1 id="identity-h" class="hero__name" data-split="name">Leonid Yesaulov</h1>
 
-  <p class="hero__role mono" data-role>AI &amp; Infrastructure Engineer<span class="hero__rule" aria-hidden="true"></span></p>
+  <p class="hero__role mono" data-role>Networking &amp; Infrastructure<span class="hero__rule" aria-hidden="true"></span></p>
 
   <p class="hero__tagline lead" data-split="lines">
-    Secure, scalable systems end to end — backend services, deployment
-    lifecycles, and the mathematics underneath.
+    Informatics student at TUM. I build networks and the infrastructure
+    on top of them, from P4 switches in the lab to my own servers at home.
   </p>
 
   <div class="hero__actions">
@@ -675,8 +676,9 @@ A fixed hairline bar. Not a card, not a pill, not frosted glass — a rule with 
 - Name: `Leonid Yesaulov` — rendered uppercase by CSS, set on two lines (`LEONID` / `YESAULOV`)
   so the width-axis animation has two staggered runs to work with. The greeting `Hi — I'm` is
   dropped: it costs a line of the largest type on the page to say nothing.
-- Role: `AI & Infrastructure Engineer`
-- Tagline: `Secure, scalable systems end to end — backend services, deployment lifecycles, and the mathematics underneath.`
+- Role: `Networking & Infrastructure` — kept the same length as the old role (28 chars) so it
+  stays on one line on phones; the student status goes in the tagline instead. (2026-12-11, `upd-cv`)
+- Tagline: `Informatics student at TUM. I build networks and the infrastructure on top of them, from P4 switches in the lab to my own servers at home.`
 - Meta line: `Munich, DE · 48.1375° N 11.5755° E` — Munich's actual coordinates. It is true, it is
   precise, and it sets the telemetry register in the first line the reader sees.
 - CTAs: `Selected work →` and `Dossier ↓ PDF`; scroll cue `02 About ↓`. Each button's content is one
@@ -740,15 +742,18 @@ side); the chain runs through columns 2–4, now the unused side.
 
 **Copy, final:**
 
-> **Lead.** I build and run the infrastructure other systems sit on — the full deployment
-> lifecycle across cloud and self-hosted environments, and the backend services on top of it.
+(Rewritten 2026-12-11, branch `upd-cv`, to match the CV: networking/SRE focus, no AI framing.)
+
+> **Lead.** I study Informatics with a minor in Mathematics at TUM, with a focus on computer
+> networking. I like infrastructure I can run myself: routers, servers and the pipelines that
+> deploy onto them.
 >
-> **P2.** The foundation is mathematical. I read Informatics with a minor in Mathematics at TUM,
-> and what draws me to machine learning is the mathematics of it, applied to real infrastructure
-> problems rather than benchmarks.
+> **P2.** This semester I'm in the iLab 2 networking lab at Prof. Carle's chair, working with
+> Cisco routers, IPv6 and programmable P4 switches. At home, Omniserv runs my own services on a
+> Raspberry Pi behind Cloudflare.
 >
-> **P3.** Favourite domains: data and AI, backend systems, developer tools. Away from the
-> terminal: arts — music and literature — bonsai gardens, and tabletop games.
+> **P3.** Where I'm heading: site reliability and network engineering, as close to the data
+> centre as I can get. Away from the terminal: music, literature, bonsai and tabletop games.
 
 **Principles strip.** The values sentence from `index.html:60` becomes a designed element rather
 than a clause nobody reads. Two mono rows in `--silver` (not `--silver-shadow` — these are small
@@ -828,13 +833,15 @@ the DOM, and so the tab order, is unchanged.
 border on `--void`, mono label in `--silver-light` (§5.3; dimmable, AA at the floor). Focusable `<button>` elements, not `<span>`, so the
 hover behaviour has a keyboard equivalent.
 
-**22 nodes in 4 clusters** — 8 backend, 8 infra/devops, 4 frontend, 2 tooling:
+**22 nodes in 4 clusters** — 8 backend, 8 infra/devops, 4 networking, 2 tooling. (The `FRONTEND`
+cluster was replaced by `NETWORKING` on 2026-12-11, branch `upd-cv`, reusing its lattice
+coordinates and topology in `stack.js`; the wireframe above still shows the old cluster.)
 
 | Cluster | Nodes |
 |---|---|
 | `BACKEND` | Python · FastAPI · Go · gRPC · Java · C/C++ · SQL · MongoDB |
 | `INFRA & DEVOPS` | Docker · CI/CD · Traefik · Caddy · AWS · Google Cloud · Linux (Arch, Debian) · Cloudflare |
-| `FRONTEND` | Flutter/Dart · HTML · CSS · JavaScript |
+| `NETWORKING` | IPv6 · BGP · P4 · TLS |
 | `TOOLING` | Git · Make |
 
 All eight original badges are present. `Cloudflare` migrates in from the Omniserv card's tags;
@@ -892,35 +899,40 @@ same physical size on every card regardless of width.
 **Cards, final copy:**
 
 **`01` OMNISERV** — kicker `SELF-HOSTED · INFRASTRUCTURE` — → `github.com/omniserv-me/omniserv`
-> Home server running reliable automations, a secure VPN and always-on web capacity. Automated
-> deployment and managed service lifecycles with Docker and CI/CD; local network routing, DNS
-> resolution via Pi-hole, security protocols. Accounting and smart-home systems that digitalise
-> day-to-day processes.
+> Four containerised services on a Raspberry Pi 5, reachable through Cloudflare Tunnel with no
+> open router ports and administered over Zero Trust. A Python gateway authenticates REST requests
+> and routes them to internal services over gRPC; a self-hosted runner rebuilds them on every push.
 
-Tags: `Python` `Docker` `GitHub Actions` `Linux` `Cloudflare`
+Tags: `Python` `gRPC` `Docker Compose` `GitHub Actions` `Cloudflare` (copy and tags updated
+2026-12-11, branch `upd-cv`, to match the CV)
 — the `Docker` and `GitHub Actions` tags commented out at `index.html:113-115` are restored; the
 `ToDo` is resolved.
 
-**`02` uWeMe** — kicker `STARTUP · MOBILE MVP · 06.2024 – 10.2024`
-> Took an initial prototype to a functional MVP: stripped placeholders, resolved core bugs,
-> engineered both ends — Flutter front, Golang back. Shipped into the Apple ecosystem through
-> TestFlight.
+**`02` uWeMe** — kicker `STARTUP · MOBILE MVP · 07.2024 – 09.2024`
+> Turned the prototype of a local-events social app into a working MVP in a team of four:
+> features and core bug fixes across the Flutter client and the Go backend with MongoDB, with iOS
+> test builds shipped through TestFlight.
 
-Tags: `Golang` `Flutter/Dart` `TestFlight`
+Tags: `Go` `Flutter/Dart` `MongoDB` `TestFlight` (dates corrected and copy updated 2026-12-11,
+branch `upd-cv`)
 — new card, from the CV (decision 2). No public link; see §14.
 
-**`03` SECURE MEMORY UNIT** — kicker `ACADEMIC · EMBEDDED SIMULATION`
-> Monolithic SMU module: controller logic, latency simulation, parity checking and
-> fault-injection tests.
+**`03` iLAB 2** — kicker `TUM LAB · NETWORKING · WS 2026/27` (replaced the Secure Memory Unit
+card on 2026-12-11, branch `upd-cv`)
+> Lab course at the Chair of Network Architectures and Services. Built a dual-stack IPv6 network
+> on Cisco routers and reproduced the 2008 YouTube BGP hijack. In the SDN part: IPv4 forwarding
+> and firewall rules on P4 switches running bmv2 and T4P4S, load-tested and compared with MoonGen.
 
-Tags: `C/C++` `Hardware` — substance unchanged from `index.html:138-148`. No link; see §14.
+Tags: `IPv6` `BGP` `P4` `MoonGen`. Course work, no public link.
 
-**`04` THIS PAGE** — kicker `WEB · THE THING YOU ARE LOOKING AT` — → `github.com/leoyesaulov/professional`
-> Silver, chain and kinetic type. GSAP over a three.js metal stage, laid out on a √2 grid and cut
-> to a 0.12-second beat.
+**`04` THIS PAGE** — kicker `WEB · BUILT WITH CLAUDE CODE` — → `github.com/leoyesaulov/professional`
+> Specified and written by Claude Code over 17 checkpoint sessions; I set the direction and made
+> the calls. It ships like the rest of Omniserv: on every push to main, my self-hosted runner
+> builds a Caddy image and rolls it out behind a health check.
 
-Tags: `GSAP` `three.js` `WebGL` `Vite`
-— replaces "clean, responsive, animated single-page site", which will no longer be true.
+Tags: `Claude Code` `Caddy` `Docker` `three.js`
+— rewritten 2026-12-11 (branch `upd-cv`): the page is openly credited to Claude Code, and the
+card points at the owner's part, the deployment.
 
 **Progress readout.** Mono `02 / 04` plus a 2 px hairline bar, both bound directly to the pin's
 progress with no tween — a scrubbed value must never be smoothed twice (§9.7).
@@ -992,7 +1004,7 @@ reader is offered the document it came from. File size is deliberately *not* sho
 ```
 ────────────────────────────────────────────────────────────────────────
 © 2026 Leonid Yesaulov            Part of Omniserv.
-Text and design CC BY 3.0.        Built with GSAP and three.js.
+Text and design CC BY 3.0.        Built with Claude Code, GSAP and three.js.
 √2 grid · 0.12 s beat.            MOTION [ ON | OFF ]   TIER · HIGH
 ```
 
@@ -1003,7 +1015,7 @@ Content, all of it re-homed or newly required:
 - `Part of Omniserv.` — from `README.txt`.
 - `Text and design CC BY 3.0.` — links `/LICENSE.txt`, which requires the `.dockerignore` fix
   (§12.4). Today that link would 404.
-- `Built with GSAP and three.js.` — replaces "Built with care", which said nothing. Named
+- `Built with Claude Code, GSAP and three.js.` (Claude Code added 2026-12-11, branch `upd-cv`) — replaces "Built with care", which said nothing. Named
   versions are not printed; they would go stale.
 - `√2 grid · 0.12 s beat.` — the system, stated. Obscure to most readers, exact to the ones who
   notice.
@@ -2339,16 +2351,16 @@ correct outcome, and it is the last proof that the aesthetic is a layer rather t
 The current `<head>` has a title and a favicon. Everything else below is new.
 
 ```html
-<title>Leonid Yesaulov — AI &amp; Infrastructure Engineer</title>
-<meta name="description" content="AI &amp; Infrastructure Engineer in Munich. Secure, scalable
-      backend services and deployment pipelines — Python, Go, gRPC, Docker, CI/CD.">
+<title>Leonid Yesaulov — Networking &amp; Infrastructure</title>
+<meta name="description" content="Informatics student at TUM, focused on computer networking and
+      infrastructure. IPv6, BGP, P4, Linux, Docker and a self-hosted service platform.">
 <link rel="canonical" href="https://omniserv.me/">
 <meta name="theme-color" content="#05070A">
 
 <meta property="og:type"        content="website">
 <meta property="og:url"         content="https://omniserv.me/">
-<meta property="og:title"       content="Leonid Yesaulov — AI &amp; Infrastructure Engineer">
-<meta property="og:description" content="Secure, scalable systems end to end.">
+<meta property="og:title"       content="Leonid Yesaulov — Networking &amp; Infrastructure">
+<meta property="og:description" content="Informatics student at TUM. Networks, servers and the pipelines that deploy onto them.">
 <!-- og:image: switch to assets/og.png once it exists (§14 item 1). Until then this points at
      assets/me.jpg so the share card is never a broken image. -->
 <meta property="og:image"       content="https://omniserv.me/assets/me.jpg">
@@ -2369,7 +2381,7 @@ The current `<head>` has a title and a favicon. Everything else below is new.
 {
   "@context": "https://schema.org", "@type": "Person",
   "name": "Leonid Yesaulov",
-  "jobTitle": "AI & Infrastructure Engineer",
+  "jobTitle": "Informatics student, networking & infrastructure",
   "url": "https://omniserv.me/",
   "image": "https://omniserv.me/assets/me.jpg",
   "email": "mailto:leo@omniserv.me",
@@ -2673,9 +2685,8 @@ Four decisions that need input or an asset, none of which blocks phases 1–6.
    repository. Suggested composition: `--ink` ground, `LEONID YESAULOV` in Archivo at `wdth 100`,
    the role line in mono beneath it, and three chain links entering from the right edge. Until it
    exists, point `og:image` at `assets/me.jpg`; a wrong-aspect share card is better than none.
-2. **Secure Memory Unit has no link** (`index.html:138-148` never had one). If a repository or
-   write-up exists it should become card `03`'s target; if it is coursework that cannot be
-   published, the card stays link-free, which the design handles (§6.6).
+2. **Card `03` (iLab 2, formerly Secure Memory Unit) has no link.** It is course work that
+   cannot be published, so the card stays link-free, which the design handles (§6.6).
 3. **uWeMe has no public link** either. If TestFlight or a landing page still resolves, card `02`
    gets a target; otherwise it also stays link-free.
 4. **The Dossier sub-label omits file size** by design. `104 KB` would be exact today and wrong the

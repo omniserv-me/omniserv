@@ -63,9 +63,11 @@ const GRAPH = {
       ['CI/CD', 'Cloudflare'], ['Caddy', 'Linux (Arch, Debian)'], ['Cloudflare', 'Linux (Arch, Debian)'],
       ['Linux (Arch, Debian)', 'AWS'], ['Linux (Arch, Debian)', 'Google Cloud']],
   },
-  frontend: {
-    at: { 'Flutter/Dart': [0, 0], HTML: [2, 2], CSS: [0, 4], JavaScript: [2, 6] },
-    edges: [['Flutter/Dart', 'HTML'], ['HTML', 'CSS'], ['CSS', 'JavaScript']],
+  // Replaced the Frontend cluster on 2026-12-11 (upd-cv); same coordinates and
+  // topology, so the packing and branch chains are unchanged.
+  network: {
+    at: { IPv6: [0, 0], BGP: [2, 2], P4: [0, 4], TLS: [2, 6] },
+    edges: [['IPv6', 'BGP'], ['BGP', 'P4'], ['P4', 'TLS']],
   },
   tooling: {
     at: { Git: [0, 0], Make: [2, 2] },
