@@ -2,7 +2,7 @@
 
    CP3's four labelled columns are the authored state: the `s` layout (≤ 640 px),
    the no-JS page and tier NONE. Above 640 px, with a stage or before the probe
-   has reported, this module lays the same 22 buttons out on a triangular
+   has reported, this module lays the same 20 buttons out on a triangular
    lattice and draws the edges between them. The DOM is never reordered — only
    positioned — so tab order and the accessibility tree stay the columns'.
 
@@ -12,15 +12,28 @@
    b₂ = (−1, −1). Edges are k·b₁, k·b₂ or k·(b₁ + b₂) only: 30°, 150°, 90°.
    Coordinates are authored once per cluster, relative to its root (the
    cluster's first node, which is also the topmost, so its branch chain never
-   crosses its own nodes). Each cluster is its own lattice, since no edge
+   crosses its own nodes; a node may share the root's row, beside it). Each cluster is its own lattice, since no edge
    leaves a cluster: packed a gutter apart, four across where the measured
    spans fit and 2×2 otherwise, rows sharing a lattice row. Pitch 88 px above
    900 px, 62 px from 641 to 900 px.
 
-   The edge topology is the wireframe's (§6.5), except where the axis rule
-   forbids an edge: Java hangs from C/C++ rather than Go, SQL from MongoDB
-   rather than FastAPI, and Traefik–Caddy stands in for Docker–Caddy and
-   Traefik–Linux.
+   Edge topology (2026-12-12, replaces the wireframe's): one reading for the
+   whole lattice — DOWN IS CLOSER TO THE MACHINE — and every edge is a true
+   statement, not decoration.
+     Networking  DNS, TLS ride on IPv6; under IPv6, its data plane (P4) and
+                 control plane (BGP).
+     Infra       a request's path, edge to metal: Cloudflare → Caddy → Docker;
+                 CI/CD builds and ships the containers; they run on Cloud Run
+                 directly, or on Linux on AWS EC2. Docker–Linux is a two-row
+                 vertical past Google Cloud, which sits far enough right to
+                 clear it at 62 px.
+     Backend     languages by how much runtime sits between code and CPU
+                 (interpreter → JVM → native with GC → native); gRPC joins
+                 Python and Go; MongoDB hangs off Go (uWeMe).
+     Tooling     source → build.
+   Long labels (Cloudflare, Linux (Arch, Debian), Google Cloud) sit alone on
+   their lattice rows, so no pair on a row is wider than the 62 px pitch
+   clears. No two edges cross.
 
    The root nodes feed 6b's branch chains without an API: gl/movements.js
    measures each cluster's first node on every refresh, and in graph mode that
@@ -50,22 +63,20 @@ sectionHeader(section.querySelector('.head'));
    Rows are two units apart, so capsules on different rows never touch; nodes
    sharing a row are two units apart, which the widest pair clears at 62 px. */
 const GRAPH = {
-  backend: {
-    at: { Python: [0, 0], Go: [0, 2], FastAPI: [2, 2], 'C/C++': [0, 4], gRPC: [2, 4],
-      Java: [0, 6], MongoDB: [2, 6], SQL: [2, 8] },
-    edges: [['Python', 'Go'], ['Python', 'FastAPI'], ['Go', 'C/C++'], ['Go', 'gRPC'],
-      ['FastAPI', 'gRPC'], ['C/C++', 'Java'], ['gRPC', 'MongoDB'], ['MongoDB', 'SQL']],
+  network: {
+    at: { DNS: [0, 0], TLS: [2, 0], IPv6: [0, 2], P4: [0, 4], BGP: [2, 4] },
+    edges: [['DNS', 'IPv6'], ['TLS', 'IPv6'], ['IPv6', 'P4'], ['IPv6', 'BGP']],
   },
   infra: {
-    at: { Docker: [0, 0], Traefik: [0, 2], 'CI/CD': [2, 2], Caddy: [0, 4], Cloudflare: [2, 6],
-      'Linux (Arch, Debian)': [0, 8], AWS: [2, 10], 'Google Cloud': [0, 12] },
-    edges: [['Docker', 'Traefik'], ['Docker', 'CI/CD'], ['Traefik', 'Caddy'], ['CI/CD', 'Caddy'],
-      ['CI/CD', 'Cloudflare'], ['Caddy', 'Linux (Arch, Debian)'], ['Cloudflare', 'Linux (Arch, Debian)'],
-      ['Linux (Arch, Debian)', 'AWS'], ['Linux (Arch, Debian)', 'Google Cloud']],
+    at: { Cloudflare: [0, 0], Caddy: [0, 2], 'CI/CD': [2, 2], Docker: [0, 4], 'Google Cloud': [2, 6],
+      'Linux (Arch, Debian)': [0, 8], AWS: [2, 10] },
+    edges: [['Cloudflare', 'Caddy'], ['Caddy', 'Docker'], ['CI/CD', 'Docker'], ['Docker', 'Google Cloud'],
+      ['Docker', 'Linux (Arch, Debian)'], ['Linux (Arch, Debian)', 'AWS']],
   },
-  frontend: {
-    at: { 'Flutter/Dart': [0, 0], HTML: [2, 2], CSS: [0, 4], JavaScript: [2, 6] },
-    edges: [['Flutter/Dart', 'HTML'], ['HTML', 'CSS'], ['CSS', 'JavaScript']],
+  backend: {
+    at: { Python: [0, 0], Java: [0, 2], gRPC: [2, 2], Go: [0, 4], 'C/C++': [0, 6], MongoDB: [2, 6] },
+    edges: [['Python', 'Java'], ['Java', 'Go'], ['Go', 'C/C++'], ['Python', 'gRPC'],
+      ['gRPC', 'Go'], ['Go', 'MongoDB']],
   },
   tooling: {
     at: { Git: [0, 0], Make: [2, 2] },
