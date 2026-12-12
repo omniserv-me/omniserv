@@ -792,17 +792,20 @@ where a tag cloud cannot. It is also the one place the chain's branching makes s
 ┌────────────────────────────────────────────────────────────────────────┐
 │  03  ── S T A C K                                                      │
 │                                                                        │
-│      BACKEND                        INFRA & DEVOPS                     │
-│       ⬡ Python ─── ⬡ FastAPI         ⬡ Docker ─── ⬡ CI/CD              │
-│        ╲           ╱      ╲           ╱     ╲       ╱     ╲            │
-│         ⬡ Go ─── ⬡ gRPC    ⬡ SQL    ⬡ Traefik ⬡ Caddy  ⬡ Cloudflare   │
-│        ╱     ╲       ╲      ╲         ╲       ╱       ╱                │
-│     ⬡ Java   ⬡ C/C++  ⬡ MongoDB       ⬡ Linux (Arch, Debian)          │
-│                                        ╱          ╲                    │
-│                                    ⬡ AWS        ⬡ Google Cloud        │
+│   NETWORKING        INFRA & DEVOPS          BACKEND          TOOLING   │
+│   ⬡ DNS  ⬡ TLS      ⬡ Cloudflare            ⬡ Python         ⬡ Git     │
+│     │   ╱             │                       │    ╲            ╲      │
+│   ⬡ IPv6            ⬡ Caddy  ⬡ CI/CD        ⬡ Java  ⬡ gRPC     ⬡ Make  │
+│     │   ╲             │     ╱                 │    ╱                   │
+│   ⬡ P4   ⬡ BGP      ⬡ Docker                ⬡ Go                       │
+│                       │     ╲                 │    ╲                   │
+│                       │      ⬡ Google Cloud ⬡ C/C++ ⬡ MongoDB          │
+│                       │                                                │
+│                     ⬡ Linux (Arch, Debian)                             │
+│                             ╲                                          │
+│                              ⬡ AWS                                     │
 │                                                                        │
-│      FRONTEND                                    TOOLING               │
-│       ⬡ Flutter/Dart ─── ⬡ HTML ─── ⬡ CSS ─── ⬡ JS    ⬡ Git ─── ⬡ Make│
+│        one reading throughout: DOWN IS CLOSER TO THE MACHINE           │
 └────────────────────────────────────────────────────────────────────────┘
         edges only on 30° / 150° / vertical axes (§3.6)
 ```
@@ -815,12 +818,22 @@ integer `k ≥ 1`, i.e. 30°, 150° or 90° only, never horizontal. The wirefram
 topology — which node connects to which — not the geometry; its horizontal runs become zigzags.
 One step along a basis vector (76 px across, 44 px down at 88 px) is narrower than most capsules,
 so neighbours on the same axis are two or more steps apart: rows are two lattice units apart, and
-nodes sharing a row two units apart. Where the axis rule leaves no room for a wireframe edge, the
-nearest legal one stands in (Java hangs from C/C++, SQL from MongoDB, and Traefik–Caddy replaces
-Docker–Caddy and Traefik–Linux).
+nodes sharing a row two units apart. Long labels (Cloudflare, Linux (Arch, Debian), Google Cloud)
+sit alone on their rows, and no edge crosses another or runs under a capsule at either pitch.
+
+**Topology** (2026-12-12, `upd-cv`; replaces the original wireframe's, whose edges carried no
+meaning once the axis rule had moved several of them). One reading for the whole lattice — *down
+is closer to the machine* — and every edge is a true statement:
+- **Networking.** DNS and TLS ride on IPv6; under IPv6 sit its data plane (P4) and control plane
+  (BGP), side by side.
+- **Infra & DevOps.** A request's path from edge to metal: Cloudflare → Caddy → Docker. CI/CD builds
+  and ships the containers; they run directly on Cloud Run, or on Linux on AWS EC2.
+- **Backend.** The languages run down by how much runtime sits between code and CPU (interpreter →
+  JVM → native with GC → native). gRPC joins Python and Go; MongoDB hangs off Go (uWeMe).
+- **Tooling.** Source → build.
 
 Positions are authored once per cluster as lattice coordinates relative to the cluster's root (its
-first node, which is also its topmost, so the §7.5 branch chain hanging into it crosses none of its
+first node, which is also its topmost — another node may share its row, beside it — so the §7.5 branch chain hanging into it crosses none of its
 own nodes), in `js/sections/stack.js`, and resolved to pixels at runtime, so the lattice rescales
 without redrawing. No edge leaves a cluster, so each cluster is its own lattice: the clusters are
 packed a gutter apart, **four across** where their measured spans fit (≥ ~1280 px) and **2×2** as
@@ -833,19 +846,19 @@ the DOM, and so the tab order, is unchanged.
 border on `--void`, mono label in `--silver-light` (§5.3; dimmable, AA at the floor). Focusable `<button>` elements, not `<span>`, so the
 hover behaviour has a keyboard equivalent.
 
-**22 nodes in 4 clusters** — 8 backend, 8 infra/devops, 4 networking, 2 tooling. (The `FRONTEND`
-cluster was replaced by `NETWORKING` on 2026-12-11, branch `upd-cv`, reusing its lattice
-coordinates and topology in `stack.js`; the wireframe above still shows the old cluster.)
+**20 nodes in 4 clusters** — 5 networking, 7 infra/devops, 6 backend, 2 tooling, in that order
+(the page's positioning is networking and infrastructure). The `FRONTEND` cluster became
+`NETWORKING` on 2026-12-11; on 2026-12-12 the clusters were reordered, DNS was added (it is on the
+CV), and Traefik, FastAPI and SQL were dropped (the last two are not on the CV).
 
-| Cluster | Nodes |
+| Cluster | Nodes (DOM and tab order: row by row) |
 |---|---|
-| `BACKEND` | Python · FastAPI · Go · gRPC · Java · C/C++ · SQL · MongoDB |
-| `INFRA & DEVOPS` | Docker · CI/CD · Traefik · Caddy · AWS · Google Cloud · Linux (Arch, Debian) · Cloudflare |
-| `NETWORKING` | IPv6 · BGP · P4 · TLS |
+| `NETWORKING` | DNS · TLS · IPv6 · P4 · BGP |
+| `INFRA & DEVOPS` | Cloudflare · Caddy · CI/CD · Docker · Google Cloud · Linux (Arch, Debian) · AWS |
+| `BACKEND` | Python · Java · gRPC · Go · C/C++ · MongoDB |
 | `TOOLING` | Git · Make |
 
-All eight original badges are present. `Cloudflare` migrates in from the Omniserv card's tags;
-the rest come from the CV's competencies block.
+`Cloudflare` migrated in from the Omniserv card's tags; the rest come from the CV's skills block.
 
 **Fallback.** The lattice is SVG, not WebGL — it must be readable at LOW tier and with WebGL
 absent. On `s` breakpoints the lattice collapses to four labelled columns of capsules with no

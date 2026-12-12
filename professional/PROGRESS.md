@@ -2218,3 +2218,17 @@ session. No layout, motion or WebGL code changed except one data table in `stack
 
 **Not verified in this session:** a visual pass of the pinned WORKS track and the hero entrance
 with the new text lengths, on desktop and at ≤ 640 px. Do this before merging to `main`.
+
+### Post-launch — LATTICE topology rework (2026-12-12, `upd-cv`)
+
+Content and data only, from a Claude chat session; no layout, motion or WebGL code changed.
+- **Clusters reordered** in `index.html`: Networking · Infra & DevOps · Backend · Tooling.
+- **Nodes:** DNS added; Traefik, FastAPI and SQL dropped. 20 nodes; the readout says so.
+- **New topology** in `stack.js` `GRAPH`, one reading throughout (down = closer to the machine,
+  every edge a true statement); rationale in the `stack.js` header and design.md §6.5.
+- Checked by script, not by eye: all edges at 30°/150°/90°, no crossings, every cluster connected,
+  and (with estimated capsule widths at the hover letter-spacing, 8 px margin) no touching
+  capsules and no edge under a capsule at 62 px or 88 px pitch.
+
+**Not verified:** a visual pass of the lattice at four-across, 2×2 and ≤ 640 px, including the
+growth animation and the branch chains landing on the new roots (DNS, Cloudflare, Python, Git).
